@@ -1,0 +1,36 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="630" viewBox="0 0 1200 630">
+  <defs>
+    <radialGradient id="ogGlow" cx="90%" cy="5%" r="60%">
+      <stop offset="0" stop-color="#FFC24B" stop-opacity=".3"/>
+      <stop offset="1" stop-color="#FFC24B" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="ogBlue" cx="0%" cy="100%" r="55%">
+      <stop offset="0" stop-color="#3D8BFF" stop-opacity=".3"/>
+      <stop offset="1" stop-color="#3D8BFF" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+  <rect width="1200" height="630" fill="#13212E"/>
+  <rect width="1200" height="630" fill="url(#ogGlow)"/>
+  <rect width="1200" height="630" fill="url(#ogBlue)"/>
+  <g opacity=".4" stroke="#FFFDF9" stroke-width="8" stroke-linecap="round">
+    <path d="M760 560H1010Q1080 560 1080 490V420" fill="none"/>
+  </g>
+  <g transform="translate(80 70)">
+    <rect width="72" height="72" rx="22" fill="#FFFDF9"/>
+    <path d="M25 20c5.4 6.4 9.7 10.8 9.7 15.9a9.7 9.7 0 0 1-19.4 0c0-5.1 4.3-9.5 9.7-15.9Z" fill="#3D8BFF"/>
+    <path d="M52 12 36 40h11l-3 21 16-29H49l3-20Z" fill="#FFC24B"/>
+    <text x="92" y="33" fill="#FFFDF9" font-family="Segoe UI, Arial, sans-serif" font-size="32" font-weight="800" letter-spacing="-1">Ток и Труба</text>
+    <text x="92" y="61" fill="#9FB0C0" font-family="Segoe UI, Arial, sans-serif" font-size="14" font-weight="700" letter-spacing="3">САНТЕХНИКА · ЭЛЕКТРИКА</text>
+  </g>
+  <text x="80" y="290" fill="#FFFDF9" font-family="Segoe UI, Arial, sans-serif" font-size="70" font-weight="800" letter-spacing="-3">Сантехника и электрика</text>
+  <text x="80" y="372" fill="#FFFDF9" font-family="Segoe UI, Arial, sans-serif" font-size="70" font-weight="800" letter-spacing="-3">без сюрпризов в чеке</text>
+  <rect x="80" y="423" width="600" height="22" rx="6" fill="#FFC24B" opacity=".9"/>
+  <text x="80" y="500" fill="#C8D4DF" font-family="Segoe UI, Arial, sans-serif" font-size="26">Выезд за 60 минут · Смета до начала работ · Гарантия 12 месяцев</text>
+  <g transform="translate(880 400)">
+    <circle cx="100" cy="100" r="100" fill="#FFC24B"/>
+    <text x="100" y="93" text-anchor="middle" fill="#13212E" font-family="Segoe UI, Arial, sans-serif" font-size="72" font-weight="800" letter-spacing="-3">12</text>
+    <text x="100" y="130" text-anchor="middle" fill="#13212E" font-family="Segoe UI, Arial, sans-serif" font-size="21" font-weight="700">месяцев гарантии</text>
+  </g>
+  <text x="80" y="584" fill="#FFC24B" font-family="Segoe UI, Arial, sans-serif" font-size="28" font-weight="800">+7 (343) 200-00-00</text>
+  <text x="460" y="584" fill="#8C9CAC" font-family="Segoe UI, Arial, sans-serif" font-size="24">Екатеринбург и пригород</text>
+</svg>

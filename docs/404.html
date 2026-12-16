@@ -1,0 +1,272 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Страница не найдена — Ток и Труба</title>
+  <meta name="robots" content="noindex, follow">
+  <meta name="theme-color" content="#13212E">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 48 48'%3E%3Crect width='48' height='48' rx='15' fill='%2313212E'/%3E%3Cpath d='M16.5 12c3.6 4.3 6.5 7.2 6.5 10.6a6.5 6.5 0 0 1-13 0c0-3.4 2.9-6.3 6.5-10.6Z' fill='%235AA9FF'/%3E%3Cpath d='M35 8 24 26h7.5l-2 14L41 21h-7.8L35 8Z' fill='%23FFC24B'/%3E%3C/svg%3E">
+  <style>
+    :root {
+      --ink: #13212E;
+      --paper: #F6F1E8;
+      --amber: #FFC24B;
+      --amber-strong: #E9A21D;
+      --muted: #5F6F7D;
+      --line: rgba(19, 33, 46, 0.19);
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      position: relative;
+      display: grid;
+      place-items: center;
+      min-height: 100vh;
+      margin: 0;
+      padding: 32px 16px;
+      overflow: hidden;
+      background: var(--paper);
+      color: var(--ink);
+      font-family: "Segoe UI Variable Text", "Segoe UI", system-ui, -apple-system, Arial, sans-serif;
+      text-align: center;
+    }
+
+    body::before,
+    body::after {
+      content: "";
+      position: absolute;
+      border-radius: 50%;
+      pointer-events: none;
+    }
+
+    body::before {
+      top: -220px;
+      right: -180px;
+      width: 620px;
+      height: 620px;
+      background: radial-gradient(circle, rgba(255, 194, 75, 0.45), transparent 68%);
+    }
+
+    body::after {
+      bottom: -260px;
+      left: -220px;
+      width: 640px;
+      height: 640px;
+      background: radial-gradient(circle, rgba(61, 139, 255, 0.28), transparent 68%);
+    }
+
+    .not-found {
+      position: relative;
+      z-index: 1;
+      width: 100%;
+      max-width: 640px;
+    }
+
+    .logo {
+      display: inline-flex;
+      align-items: center;
+      gap: 11px;
+      margin-bottom: 28px;
+      color: var(--ink);
+      text-decoration: none;
+    }
+
+    .logo__mark {
+      display: block;
+      width: 46px;
+      height: 46px;
+      flex: none;
+    }
+
+    .logo__text {
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+      line-height: 1;
+      text-align: left;
+    }
+
+    .logo__name {
+      display: flex;
+      align-items: center;
+      gap: 0.26em;
+      font-family: "Segoe UI Variable Display", "Segoe UI", system-ui, sans-serif;
+      font-size: 1.18rem;
+      font-weight: 800;
+      letter-spacing: -0.035em;
+      white-space: nowrap;
+    }
+
+    .logo__name em {
+      color: var(--amber-strong);
+      font-style: normal;
+    }
+
+    .logo__sub {
+      color: var(--muted);
+      font-size: 0.575rem;
+      font-weight: 700;
+      letter-spacing: 0.17em;
+      text-transform: uppercase;
+      white-space: nowrap;
+    }
+
+    .code {
+      margin: 0;
+      font-family: "Segoe UI Variable Display", "Segoe UI", system-ui, sans-serif;
+      font-size: clamp(7rem, 23vw, 15rem);
+      font-weight: 800;
+      letter-spacing: -0.08em;
+      line-height: 0.78;
+    }
+
+    .code span {
+      color: var(--amber-strong);
+    }
+
+    h1 {
+      margin: 26px 0 0;
+      font-family: "Segoe UI Variable Display", "Segoe UI", system-ui, sans-serif;
+      font-size: clamp(1.7rem, 3.4vw, 2.5rem);
+      font-weight: 800;
+      letter-spacing: -0.035em;
+      line-height: 1.06;
+      text-wrap: balance;
+    }
+
+    p {
+      max-width: 46ch;
+      margin: 14px auto 28px;
+      color: var(--muted);
+      font-size: 1rem;
+      line-height: 1.65;
+      text-wrap: pretty;
+    }
+
+    .actions {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 12px;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 11px;
+      min-height: 58px;
+      padding: 15px 26px;
+      border: 1.5px solid transparent;
+      border-radius: 999px;
+      font-size: 1rem;
+      font-weight: 700;
+      line-height: 1.2;
+      text-decoration: none;
+      transition: transform 0.25s ease, box-shadow 0.25s ease, background-color 0.25s ease;
+    }
+
+    .btn:hover {
+      box-shadow: 0 8px 24px rgba(19, 33, 46, 0.08);
+      transform: translateY(-2px);
+    }
+
+    .btn--accent {
+      background: var(--amber);
+      color: var(--ink);
+    }
+
+    .btn--accent:hover {
+      background: #FFCD66;
+    }
+
+    .btn--outline {
+      border-color: var(--line);
+      color: var(--ink);
+    }
+
+    .btn--outline:hover {
+      border-color: var(--ink);
+    }
+
+    .btn__icon {
+      display: grid;
+      place-items: center;
+      width: 30px;
+      height: 30px;
+      border-radius: 50%;
+      background: rgba(19, 33, 46, 0.11);
+    }
+
+    .btn__icon svg {
+      width: 17px;
+      height: 17px;
+      fill: none;
+      stroke: currentColor;
+      stroke-width: 2;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+    }
+
+    a:focus-visible {
+      outline: 3px solid #3D8BFF;
+      outline-offset: 3px;
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      * {
+        transition-duration: 0.01ms !important;
+      }
+    }
+  </style>
+</head>
+<body>
+  <main class="not-found">
+    <a class="logo" href="/" data-home-link aria-label="Ток и Труба — на главную">
+      <svg class="logo__mark" viewBox="0 0 48 48" aria-hidden="true" focusable="false">
+        <rect width="48" height="48" rx="15" fill="#13212E"></rect>
+        <path d="M16.5 12c3.6 4.3 6.5 7.2 6.5 10.6a6.5 6.5 0 0 1-13 0c0-3.4 2.9-6.3 6.5-10.6Z" fill="#5AA9FF"></path>
+        <path d="M35 8 24 26h7.5l-2 14L41 21h-7.8L35 8Z" fill="#FFC24B"></path>
+      </svg>
+      <span class="logo__text">
+        <span class="logo__name">Ток <em>и</em> Труба</span>
+        <span class="logo__sub">сантехника · электрика</span>
+      </span>
+    </a>
+
+    <p class="code">4<span>0</span>4</p>
+    <h1>Кажется, здесь что-то протекло…</h1>
+    <p>Такой страницы нет или она была перемещена. Зато мастера на месте: вернитесь на главную и выберите нужную услугу.</p>
+
+    <div class="actions">
+      <a class="btn btn--accent" href="/" data-home-link>
+        На главную
+        <span class="btn__icon" aria-hidden="true">
+          <svg viewBox="0 0 24 24"><path d="M4 12h15M13 6l6 6-6 6"></path></svg>
+        </span>
+      </a>
+      <a class="btn btn--outline" href="tel:+73432000000">+7 (343) 200-00-00</a>
+    </div>
+  </main>
+
+  <script>
+    // На GitHub Pages сайт живёт в подпапке /<репозиторий>/, поэтому
+    // ссылки «на главную» нужно вести к корню сайта, а не к корню домена.
+    (function () {
+      var base = "/";
+      if (location.hostname.endsWith(".github.io")) {
+        var segment = location.pathname.split("/").filter(Boolean)[0];
+        if (segment) base = "/" + segment + "/";
+      }
+      var links = document.querySelectorAll("[data-home-link]");
+      for (var i = 0; i < links.length; i += 1) {
+        links[i].setAttribute("href", base);
+      }
+    })();
+  </script>
+</body>
+</html>
