@@ -17,6 +17,7 @@
   const NUMBER_FORMAT = new Intl.NumberFormat('ru-RU');
   const PHONE_DISPLAY = '+7 (343) 200-00-00';
   const PHONE_HREF = 'tel:+73432000000';
+  const IS_GITHUB_PAGES = /\.github\.io$/i.test(window.location.hostname);
 
   let calcState = null;
 
@@ -581,6 +582,11 @@
      ------------------------------------------------------------------------ */
 
   const leadForm = $('#leadForm');
+  const githubPagesNotice = $('#githubPagesNotice');
+
+  if (IS_GITHUB_PAGES && githubPagesNotice) {
+    githubPagesNotice.hidden = false;
+  }
 
   if (leadForm) {
     const nameInput = $('#name', leadForm);
@@ -663,14 +669,20 @@
       if (formAlert) formAlert.hidden = true;
     };
 
-    const showFormAlert = (message) => {
+    const showFormAlert = (message, withPhone = true) => {
       if (!formAlert) return;
       formAlert.replaceChildren();
-      formAlert.append(doc.createTextNode(`${message} `));
-      const link = doc.createElement('a');
-      link.href = PHONE_HREF;
-      link.textContent = PHONE_DISPLAY;
-      formAlert.append(link, doc.createTextNode('.'));
+
+      if (withPhone) {
+        formAlert.append(doc.createTextNode(`${message} `));
+        const link = doc.createElement('a');
+        link.href = PHONE_HREF;
+        link.textContent = PHONE_DISPLAY;
+        formAlert.append(link, doc.createTextNode('.'));
+      } else {
+        formAlert.append(doc.createTextNode(message));
+      }
+
       formAlert.hidden = false;
     };
 
@@ -754,6 +766,16 @@
       }
       if (!consentValid) {
         consentInput.focus();
+        return;
+      }
+
+      // На GitHub Pages нет Node-сервера и эндпоинта /api/lead,
+      // поэтому вместо ошибки сети честно показываем демо-предупреждение.
+      if (IS_GITHUB_PAGES) {
+        showFormAlert(
+          'Это демо-версия на GitHub Pages: форма не отправляет заявки. Для приёма заявок запустите сайт на Node-сервере — инструкция в README репозитория.',
+          false
+        );
         return;
       }
 
